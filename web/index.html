@@ -1,54 +1,596 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pipeline Orchestration · GTM Systems</title><link rel="stylesheet" href="/assets/style.css">
-<script src="/assets/app.js" defer></script><script src="/assets/research.js" defer></script></head>
-<body><aside class="rail"><a class="brand" href="/" aria-label="Pipeline home"><span class="logo">P↗</span><span>PIPELINE<span class="brand-sub">ORCHESTRATION</span></span></a>
-<div class="rail-label">GTM OPERATIONS</div><nav aria-label="Investigations">
-<button class="nav active" data-view="overview">01 <span>Pipeline overview</span></button>
-<button class="nav" data-view="workspace">02 <span>Account workbench</span></button>
-<button class="nav" data-view="inbound">03 <span>Inbound routing</span></button>
-<button class="nav" data-view="recovery">04 <span>Execution & recovery</span></button>
-<button class="nav" data-view="proof">05 <span>Native & AI evidence</span></button>
-<button class="nav" data-view="commercial">06 <span>Commercial scenario</span></button>
-<button class="nav" data-view="connected">07 <span>AI signal → SDR review</span></button>
-<button class="nav" data-view="research-desk">08 <span>Account intelligence</span></button></nav>
-<div class="rail-bottom"><div class="live-dot">LOCAL SYSTEM · SYNTHETIC DATA</div><p>Actual HTTP requests. Durable decisions. Independently checked receipts.</p><p>No customer messages. Recorded native evidence is a separate read-only investigation.</p><a href="https://github.com/rlbsem" target="_blank" rel="noopener">Built by Richard Butts ↗</a></div></aside>
-<main><header><div><span class="eyebrow">REVENUE SYSTEMS / ENGINEERING DEMONSTRATION</span><div class="breadcrumbs">GTM workspace <span>/</span> <span id="current-view">Pipeline overview</span></div></div><span class="environment">ISOLATED LOCAL ENVIRONMENT</span></header>
-<div id="notice" class="notice" role="status" aria-live="polite">Loading persisted orchestration state…</div>
-<section id="overview" class="view active"><div class="heading"><div><span class="eyebrow">FROM INTELLIGENCE TO ACCEPTED PIPELINE</span><h1>Every handoff.<br><span class="muted">Accounted for.</span></h1><p class="lead">Inspect the path from a qualified account to an approved sequence,<br class="desktop"> a verified meeting and an accepted opportunity.</p></div><div class="boundary"><span class="tiny">EVIDENCE BOUNDARY</span><strong>Executed locally</strong><p>CRM and engagement feedback are synthetic. Outcomes demonstrate measurement calculations, not commercial uplift.</p><span class="tag">Default loop: no model inference</span></div></div>
-<div class="scenario-strip"><span id="scenario-profile"></span><button class="button small secondary" data-open="commercial">Inspect synthetic deal economics ↗</button></div>
-<div class="metrics" id="metrics"></div>
-<div class="grid two"><article class="panel"><div class="panel-top"><div><span class="eyebrow">ACCOUNT-LEVEL EXPERIMENT</span><h2>Assignment → outcomes</h2></div><span class="tag">INTENT TO TREAT</span></div><p class="subtle" id="comparison-basis">Fixed 30-day windows · mature accounts only</p><div id="comparison"></div><div class="footnote">Holdouts cannot enroll. Preexisting opportunities, future outcomes and observations received after the reporting cutoff are excluded from the numerator. No causal or significance claim.</div></article>
-<article class="panel"><div class="panel-top"><div><span class="eyebrow">SYSTEM ASSURANCE</span><h2>Prove the handoff</h2></div><span id="integrity" class="tag"></span></div><div id="assurance"></div><div class="flow"><span>Intelligence</span><b>→</b><span>Review</span><b>→</b><span>Receipt</span><b>→</b><span>Pipeline</span></div><p class="subtle">A score is a decision input. An approval permits one exact action. A receipt proves an observed effect.</p><button class="button secondary" data-open="recovery">Inspect execution controls ↗</button></article></div>
-<article class="panel account-panel"><div class="panel-top"><div><span class="eyebrow">QUALIFICATION & OWNERSHIP</span><h2>Account portfolio</h2></div><div class="filters"><label><span class="sr-only">Filter brand</span><select id="brand-filter"><option value="all">All operating units</option><option value="atlas">Atlas</option><option value="harbor">Harbor</option></select></label></div></div><div class="table-scroll"><table><thead><tr><th>Account</th><th>Fit / intent</th><th>Owner</th><th>Cohort</th><th>Execution</th><th></th></tr></thead><tbody id="accounts"></tbody></table></div></article></section>
-<section id="workspace" class="view"><div class="section-heading"><div><span class="eyebrow">EVIDENCE → REVIEW → ACTIVATION</span><h1>Account workbench</h1><p class="lead">Sources inform the recommendation. Current authority controls the action.</p></div><label class="account-selector">Inspect account<select id="account-select"></select></label></div>
-<div class="account-summary" id="account-summary"></div><div class="grid workbench"><article class="panel"><div class="panel-top"><div><span class="eyebrow">SOURCE-BOUND RESEARCH</span><h2>Account intelligence</h2></div><span class="tag">ADVISORY ONLY</span></div><p class="subtle">The default evidence index is deterministic, with no model inference. The optional authenticated local LLM lane remains separate.</p><div id="research"></div><h3>Contributing signals</h3><div id="signals"></div><details><summary>Full source provenance</summary><pre id="sources"></pre></details></article>
-<article class="panel"><span class="eyebrow">HUMAN REVIEW / EXACT CONTENT</span><h2>Governed activation</h2><p class="subtle">Only eligible treatment accounts may enroll. Model prose cannot become executable content.</p><div id="prepared" class="draft">Prepare a review to inspect the exact proposed owner, sequence and content.</div><details><summary>Inspect exact action payload</summary><pre id="exact-payload">No action prepared.</pre></details><div class="buttons"><button id="prepare" class="button">Prepare review</button><button id="approve" class="button secondary" disabled>Approve exact action</button><button id="dispatch" class="button secondary" disabled>Dispatch / reconcile</button></div><div id="receipt" class="receipt"></div><h3>Downstream feedback</h3><p class="subtle">Synthetic events are persisted by the independent HTTP destination and read back before admission.</p><div class="buttons"><button class="button small secondary" data-feedback="reply_positive">Positive reply</button><button class="button small secondary" data-feedback="meeting_qualified">Qualified meeting</button><button class="button small secondary" data-feedback="opportunity_accepted">Accepted opportunity</button></div><div id="timeline"></div><details><summary>Test a local failure safely</summary><p class="subtle">The fault affects only the next local enrollment request. Existing receipts reconcile without a new write.</p><div class="buttons"><button id="lost-ack" class="button small secondary">Lose next acknowledgement</button><button id="rate-limit" class="button small secondary">Rate-limit next request</button><button id="optout" class="button small danger">Record synthetic opt-out</button></div></details></article></div></section>
-<section id="inbound" class="view"><div class="section-heading"><div><span class="eyebrow">FORM → IDENTITY → OWNER → CRM REVIEW</span><h1>Inbound routing</h1><p class="lead">Preserve existing relationships. Surface ambiguity before creating work.</p></div></div><div class="grid two"><article class="panel"><h2>Submit a synthetic inquiry</h2><p class="subtle">Choose a verified fixture contact. This is a working local form, not a lead capture service.</p><form id="inbound-form"><label>Account<select id="inbound-account"></select></label><label>Inquiry type<select id="inbound-request"><option value="pricing">Pricing conversation</option><option value="discovery">Discovery conversation</option><option value="support">Service / support request</option></select></label><label class="checkbox"><input id="inbound-consent" type="checkbox" checked> Permission to respond in this synthetic scenario</label><button class="button" type="submit">Validate & route inquiry</button></form><pre id="inbound-result">No new inquiry submitted.</pre></article><article class="panel"><span class="eyebrow">PERSISTED DECISIONS</span><h2>Routing desk</h2><div id="routes"></div><div class="footnote">A route is an internal CRM review record. Sequence enrollment is a separate, explicitly approved action. Service requests remain in the service-review queue.</div></article></div></section>
-<section id="recovery" class="view"><div class="section-heading"><div><span class="eyebrow">DURABLE INTENT / INDEPENDENT RECEIPTS</span><h1>Execution & recovery</h1><p class="lead">An uncertain response is a reconciliation problem—not permission to send again.</p></div><button id="refresh" class="button secondary">Read fresh state</button></div><div class="grid two"><article class="panel"><h2>Independent reconciliation</h2><pre id="reconciliation"></pre><p class="subtle">Remote effects without matching approved intent block all new dispatch. Existing receipts remain inspectable after consent or ownership changes.</p><h3>Bounded retry policy</h3><p class="subtle">Three durable write attempts. Exponential backoff. Terminal exceptions require investigation; they are not silently reset.</p></article><article class="panel"><h2>Scenario clock</h2><p class="subtle">Review and execution use the explicit clock below. The mature comparison separately reports through February 2. Clock advancement is irreversible within this workspace.</p><strong id="clock"></strong><div class="buttons"><button id="advance" class="button secondary">Advance 5 seconds</button></div><p class="subtle">Single trusted local operator. No production IAM, email delivery, Salesforce or sales-platform execution is implied.</p></article></div><article class="panel"><h2>Action journal</h2><div class="table-scroll"><table><thead><tr><th>Action / account</th><th>Status</th><th>Attempts</th><th>Last observation</th><th>Receipt</th></tr></thead><tbody id="journal"></tbody></table></div></article><article class="panel"><h2>Append-only audit trail</h2><div id="audit"></div></article></section>
-<section id="proof" class="view"><div class="section-heading"><div><span class="eyebrow">EXECUTED BOUNDARIES / RECORDED RESULTS</span><h1>Advice. Authority. Evidence.</h1><p class="lead">Inspect real model responses and a separate Salesforce test-org acceptance run.</p></div><span class="tag">READ-ONLY EVIDENCE</span></div><p class="subtle">These recorded native and model runs use the original small fixture. The enterprise commercial scenario executes locally; no new enterprise inference or native CRM run is implied.</p>
-<div class="proof-chain">Account intelligence → scoring → CRM review → approved engagement → reply → qualified meeting → accepted opportunity → experiment</div>
-<p class="subtle">The complete pipeline loop is synthetic and local. Separate native proof covers Account/Contact resolution and a guarded SDR Task with independent recovery evidence. No live customer communication or commercial uplift.</p>
-<div class="grid two"><article class="panel"><div class="panel-top"><div><span class="eyebrow">NATIVE SALESFORCE / ISOLATED TEST ORG</span><h2>Verify the commercial handoff</h2></div><span id="native-status" class="tag">Loading</span></div><div id="native-proof"></div><details><summary>Executed requests and limitations</summary><pre id="native-detail"></pre></details></article>
-<article class="panel"><div class="panel-top"><div><span class="eyebrow">QWEN / ACTUAL LOCAL INFERENCE</span><h2>Research with bounded authority</h2></div><span id="ai-status" class="tag">Loading</span></div><div id="ai-proof"></div><p class="footnote">Exact quote validation is mechanical. It does not prove semantic support, usefulness or general injection resistance. The finite execution policy, independently of model wording, controls the action.</p></article></div>
-<article class="panel"><div class="panel-top"><div><span class="eyebrow">REPLAY THE EVIDENCE / NO MODEL OR CRM CALL</span><h2>Inspect a recorded response</h2></div><label>Evaluation case<select id="ai-case"></select></label></div><div class="grid two"><div><div id="ai-case-status"></div><h3>Actual model response</h3><pre id="ai-response"></pre></div><div><h3>Independent execution-policy result</h3><pre id="ai-policy"></pre><details><summary>Context, source quotes and provenance</summary><pre id="ai-context"></pre></details></div></div></article>
-</section>
-<section id="commercial" class="view"><div class="section-heading"><div><span class="eyebrow">COMMERCIAL SCOPE / SOURCE-TO-MART LINEAGE</span><h1>High-value opportunities.<br><span class="muted">Transparent assumptions.</span></h1><p class="lead">Illustrative B2B scope estimates, admitted as synthetic CRM events and measured by the same SQL engine.</p></div><span class="tag" id="commercial-currency">SYNTHETIC · NOT REVENUE</span></div><div class="metrics" id="commercial-metrics"></div>
-<article class="panel"><div class="panel-top"><div><span class="eyebrow">ANNUAL CONTRACT VALUE / 12 MONTHS</span><h2>Accepted opportunity ledger</h2></div><span class="tag">ACTUAL LOCAL CRM EVENT INPUTS</span></div><p id="value-basis" class="subtle"></p><div class="table-scroll"><table><thead><tr><th>Opportunity / account</th><th>Segment / origin</th><th>Cohort</th><th>Scope estimate</th><th>Synthetic ACV</th></tr></thead><tbody id="commercial-ledger"></tbody></table></div><p class="footnote">Qualified pipeline is the sum of admitted accepted-opportunity amounts inside mature assigned-account windows. It is not recognized revenue, bookings, ARR or a weighted forecast. Scope rates are fictional assumptions, not vendor prices.</p></article>
-<div class="grid two"><article class="panel"><h2>Account segmentation</h2><div id="segment-mix"></div><p class="subtle">Size comes from CRM employee counts: mid-market below 1,000; enterprise 1,000–9,999; strategic 10,000+. Allocation stays at account grain; segment labels do not change eligibility or treatment.</p></article><article class="panel"><h2>Activity is not incrementality</h2><p class="subtle">Outcome accounts and opportunity scopes are specified independently of cohort assignment. Holdout opportunities remain organic. The comparison retains every assigned account, including unactivated and later-blocked accounts.</p><p class="subtle">A small set of high-value deals can dominate pipeline per account. These synthetic observations are neither causal evidence nor an AI-driven lift claim.</p><button class="button secondary" data-open="overview">Inspect treatment / holdout comparison ↗</button></article></div><details><summary>Inspect admitted CRM source events and scope provenance</summary><pre id="commercial-sources"></pre></details></section>
-<section id="connected" class="view"><div class="section-heading"><div><span class="eyebrow">BUYING SIGNAL / GROUNDED RESEARCH / SELLER HANDOFF</span><h1>A signal worth reviewing.<br><span class="muted">An action worth checking.</span></h1><p class="lead">Help an SDR ask a relevant question without turning a job posting into a buying commitment.</p></div><span class="tag">RECORDED EXECUTION · READ ONLY</span></div>
-<div id="connected-boundary" class="notice" role="status">Loading connected evidence…</div><div class="metrics" id="connected-metrics"></div>
-<div class="connected-stages" id="connected-stages" aria-label="Recorded workflow stages"></div>
-<div class="grid two"><article class="panel"><span class="eyebrow">01 / SYNTHETIC SOURCE → ACTUAL MODEL</span><h2>Why this account?</h2><p class="subtle" id="connected-account"></p><blockquote id="connected-signal" class="signal-quote"></blockquote><p class="subtle" id="connected-source"></p><div class="signal"><strong>Qualification is separate from a buying commitment</strong><p class="subtle">The job signal contributes the existing conservative research score. Synthetic company fit and explicit test permission remain separate inputs. No inferred budget, timing or vendor preference.</p></div><h3>Actual structured Qwen3 response</h3><pre id="connected-model"></pre><details><summary>Exact prompt, CRM context and model provenance</summary><pre id="connected-request"></pre></details></article>
-<article class="panel"><span class="eyebrow">02 / EXACT REVIEW → INTERNAL SDR TASK</span><h2>What should the seller review?</h2><div class="draft" id="connected-draft"></div><p class="subtle" id="connected-review-status"></p><div class="receipt" id="connected-receipt"></div><h3>What happens when the response disappears?</h3><p class="subtle">The same durable dispatcher checks the independent receipt before making another request. Current ownership and eligibility control new work; they do not erase historical receipts.</p><details><summary>Native continuation and rejection results</summary><pre id="connected-native"></pre></details><details><summary>Source, model and exact-review hashes</summary><pre id="connected-lineage"></pre></details><p class="footnote">This investigation contains no send button. Inspecting it makes no Salesforce or model requests.</p></article></div>
-<article class="panel"><span class="eyebrow">BUSINESS PURPOSE / HONEST MEASUREMENT</span><h2>Better handoffs are a testable input—not booked revenue.</h2><p class="subtle">Designed to influence SDR research effort, handoff relevance, accepted meetings and qualified opportunities. This single synthetic handoff does not measure commercial impact. The USD $3.46M treatment/holdout demonstration is a separate local scenario, not a result of this model response or Task.</p><div class="buttons"><button class="button secondary" data-open="commercial">Inspect separate pipeline measurement ↗</button><a class="button secondary" href="/api/evidence/connected" target="_blank" rel="noopener">Inspect recorded source JSON ↗</a></div></article></section>
-<section id="research-desk" class="view research-view"><div class="section-heading"><div><span class="eyebrow">RESEARCH DESK / SOURCE-GROUNDED SELLER REVIEW</span><h1>Find a reason.<br><span class="muted">Question the assumption.</span></h1><p class="lead">Turn noisy company signals into a researched planning conversation.<br>Know what changed, what is uncertain, and when to leave the account alone.</p></div><span class="tag">ACTUAL QWEN3 · LOCAL SELLER WORKFLOW</span></div>
-<div class="notice">Synthetic account research, actual recorded local inference. Editable reviews stay local. No messages, Salesforce writes or commercial outcomes are generated here.</div>
-<div class="metrics" id="research-metrics"></div>
-<div class="research-layout"><aside class="panel research-queue"><span class="eyebrow">EXPLAINABLE PRIORITY</span><h2>Account research queue</h2><p class="subtle">Fit and dated signals rank research effort. Current CRM controls decide whether review is allowed.</p><div id="research-list"></div><details><summary>Inspect an adversarial evaluation</summary><label>Recorded case<select id="research-case"></select></label><p class="subtle">Alternate cases test the same research engine; they are not additional sales accounts.</p></details></aside>
-<div class="research-main"><article class="panel"><div class="panel-top"><div><span class="eyebrow">EVIDENCE BEFORE ASSUMPTIONS</span><h2 id="research-account-name">Loading research…</h2><p class="subtle" id="research-domain"></p></div><span class="tag">ADVISORY ONLY</span></div><p class="research-owner" id="research-owner"></p><div class="metrics" id="research-score"></div><details><summary>Sources & priority contributions</summary><div id="research-sources"></div></details><details><summary>Enrichment waterfall, missing fields & CRM conflicts</summary><pre id="research-enrichment"></pre></details></article>
-<article class="panel"><div class="panel-top"><div><span class="eyebrow">ACTUAL MODEL RESEARCH / THREE APPROACHES</span><h2>A brief the seller can challenge</h2></div><label>Recorded prompt<select id="research-approach"></select></label></div><p id="research-run-status" class="subtle"></p><p id="research-selected-assessment" class="research-owner"></p><div id="research-brief"></div><details><summary>Original response, prompt, usage & source hashes</summary><pre id="research-raw"></pre><pre id="research-request"></pre><pre id="research-context"></pre></details></article>
-<article class="panel"><span class="eyebrow">HUMAN REVIEW / NO OUTBOUND EXECUTION</span><h2>Make the opening your own</h2><label for="research-opening">Proposed opening · review every factual claim</label><textarea id="research-opening" rows="5" maxlength="600"></textarea><p class="subtle">Editing does not establish factual support. Approval binds this exact text and current CRM context to a local review. The model cannot authorize a Task or a prospect communication.</p><div class="buttons"><button id="research-approve" class="button">Approve local review</button><button id="research-dismiss" class="button secondary">Dismiss recommendation</button><button class="button secondary" data-open="connected">Inspect separate native Task proof ↗</button></div><pre id="research-decisions"></pre></article></div></div>
-<div class="grid two"><article class="panel"><h2>What did the research actually achieve?</h2><p class="subtle">Research latency, usable drafts and seller decisions are workflow measures. They are not meetings, booked revenue or proof of causal lift. The existing USD $3.46M opportunity experiment remains a separate synthetic scenario.</p><details><summary>SQL-backed workflow measures</summary><pre id="research-sql-metrics"></pre></details><details><summary>Prompt comparison · automated rubric only</summary><pre id="research-comparison"></pre></details><details><summary>Reviewer assessment · factual support & usefulness</summary><pre id="research-assessment"></pre></details><button class="button secondary" data-open="commercial">Inspect separate opportunity evidence ↗</button></article>
-<article class="panel"><h2>Genuine public source. Separate boundary.</h2><p class="subtle">A bounded public Greenhouse API read captured three Cloudflare job titles. This real company is not a CRM target. An API update date is not a publication date or evidence of purchase intent. The sales research above uses explicit synthetic source snapshots.</p><details><summary>Executed public API sample & provenance</summary><pre id="research-public-source"></pre></details></article></div></section>
-<footer>Synthetic accounts and outcomes · Distinct local, model and native evidence · <a href="https://github.com/rlbsem/gtm-pipeline-orchestration">Source & verification ↗</a></footer></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pipeline Orchestration &middot; GTM Experiment &amp; Governance Desk</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/research.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="brand-group">
+        <a class="brand" href="/" aria-label="Pipeline home">
+          <span class="logo" aria-hidden="true">PO</span>
+          <span class="brand-text">
+            <strong>Pipeline Orchestration</strong>
+            <small>GTM Experiment &amp; Engagement Governance Desk</small>
+          </span>
+        </a>
+      </div>
+      <div class="masthead-meta">
+        <span class="breadcrumbs">GTM Workspace <span aria-hidden="true">/</span> <strong id="current-view">Pipeline overview</strong></span>
+        <span class="environment"><span class="live-dot" aria-hidden="true"></span>Isolated local HTTP &middot; Synthetic</span>
+      </div>
+    </div>
+    <nav class="nav-bar" aria-label="Investigations">
+      <div class="nav-inner">
+        <button type="button" class="nav active" data-view="overview"><span class="nav-num">01</span><span>Pipeline overview</span></button>
+        <button type="button" class="nav" data-view="workspace"><span class="nav-num">02</span><span>Account workbench</span></button>
+        <button type="button" class="nav" data-view="inbound"><span class="nav-num">03</span><span>Inbound routing</span></button>
+        <button type="button" class="nav" data-view="recovery"><span class="nav-num">04</span><span>Execution &amp; recovery</span></button>
+        <button type="button" class="nav" data-view="proof"><span class="nav-num">05</span><span>Native &amp; AI evidence</span></button>
+        <button type="button" class="nav" data-view="commercial"><span class="nav-num">06</span><span>Commercial scenario</span></button>
+        <button type="button" class="nav" data-view="connected"><span class="nav-num">07</span><span>AI signal &rarr; SDR review</span></button>
+        <button type="button" class="nav" data-view="research-desk"><span class="nav-num">08</span><span>Account intelligence</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <div id="notice" class="notice" role="status" aria-live="polite">Loading persisted orchestration state&hellip;</div>
+
+    <!-- 01: PIPELINE OVERVIEW -->
+    <section id="overview" class="view active">
+      <div class="heading">
+        <div>
+          <span class="eyebrow">01 / Intent-to-Treat Experiment &amp; Handoff Ledger</span>
+          <h1>Account qualification, cohort assignment, and pipeline reconciliation</h1>
+          <p class="lead">Trace qualified accounts through exact-content review, independent receipt verification, and mature 30-day opportunity outcomes.</p>
+        </div>
+        <div class="boundary">
+          <span class="tiny">Evidence boundary</span>
+          <strong>Executed locally</strong>
+          <p>CRM and engagement feedback are synthetic. Outcomes demonstrate measurement calculations, not commercial uplift.</p>
+          <span class="tag">Default loop: no model inference</span>
+        </div>
+      </div>
+
+      <div class="scenario-strip">
+        <span id="scenario-profile"></span>
+        <button type="button" class="button small secondary" data-open="commercial">Inspect synthetic deal economics</button>
+      </div>
+
+      <div class="metrics" id="metrics"></div>
+
+      <div class="grid two">
+        <article class="panel">
+          <div class="panel-top">
+            <div>
+              <span class="eyebrow">Account-level experiment</span>
+              <h2>Assignment &rarr; outcomes</h2>
+            </div>
+            <span class="tag">Intent to treat</span>
+          </div>
+          <p class="subtle" id="comparison-basis">Fixed 30-day windows &middot; mature accounts only</p>
+          <div id="comparison"></div>
+          <div class="footnote">Holdouts cannot enroll. Preexisting opportunities, future outcomes, and observations received after the reporting cutoff are excluded from the numerator. No causal or significance claim.</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-top">
+            <div>
+              <span class="eyebrow">System assurance</span>
+              <h2>Execution and receipt invariants</h2>
+            </div>
+            <span id="integrity" class="tag"></span>
+          </div>
+          <div id="assurance"></div>
+          <div class="flow">
+            <span>Intelligence</span>
+            <span>Review</span>
+            <span>Receipt</span>
+            <span>Pipeline</span>
+          </div>
+          <p class="subtle">A score is a decision input. An approval permits one exact action. A receipt proves an observed effect.</p>
+          <button type="button" class="button secondary" data-open="recovery">Inspect execution controls</button>
+        </article>
+      </div>
+
+      <article class="panel account-panel">
+        <div class="panel-top">
+          <div>
+            <span class="eyebrow">Qualification &amp; ownership</span>
+            <h2>Account portfolio</h2>
+          </div>
+          <div class="filters">
+            <label>
+              <span class="sr-only">Filter brand</span>
+              <select id="brand-filter">
+                <option value="all">All operating units</option>
+                <option value="atlas">Atlas</option>
+                <option value="harbor">Harbor</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Account portfolio table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Account</th>
+                <th scope="col">Fit / intent</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Cohort</th>
+                <th scope="col">Execution</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="accounts"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- 02: ACCOUNT WORKBENCH -->
+    <section id="workspace" class="view">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">02 / Evidence &rarr; Review &rarr; Activation</span>
+          <h1>Account workbench</h1>
+          <p class="lead">Sources inform the recommendation. Current authority controls the action.</p>
+        </div>
+        <label class="account-selector">Inspect account<select id="account-select"></select></label>
+      </div>
+      <div class="account-summary" id="account-summary"></div>
+      <div class="grid workbench">
+        <article class="panel">
+          <div class="panel-top">
+            <div>
+              <span class="eyebrow">Source-bound research</span>
+              <h2>Account intelligence</h2>
+            </div>
+            <span class="tag">Advisory only</span>
+          </div>
+          <p class="subtle">The default evidence index is deterministic, with no model inference. The optional authenticated local LLM lane remains separate.</p>
+          <div id="research"></div>
+          <h3>Contributing signals</h3>
+          <div id="signals"></div>
+          <details>
+            <summary>Full source provenance</summary>
+            <pre id="sources" tabindex="0"></pre>
+          </details>
+        </article>
+
+        <article class="panel">
+          <span class="eyebrow">Human review / exact content</span>
+          <h2>Governed activation</h2>
+          <p class="subtle">Only eligible treatment accounts may enroll. Model prose cannot become executable content.</p>
+          <div id="prepared" class="draft">Prepare a review to inspect the exact proposed owner, sequence and content.</div>
+          <details>
+            <summary>Inspect exact action payload</summary>
+            <pre id="exact-payload" tabindex="0">No action prepared.</pre>
+          </details>
+          <div class="buttons">
+            <button type="button" id="prepare" class="button">Prepare review</button>
+            <button type="button" id="approve" class="button secondary" disabled>Approve exact action</button>
+            <button type="button" id="dispatch" class="button secondary" disabled>Dispatch / reconcile</button>
+          </div>
+          <div id="receipt" class="receipt"></div>
+          <h3>Downstream feedback</h3>
+          <p class="subtle">Synthetic events are persisted by the independent HTTP destination and read back before admission.</p>
+          <div class="buttons">
+            <button type="button" class="button small secondary" data-feedback="reply_positive">Positive reply</button>
+            <button type="button" class="button small secondary" data-feedback="meeting_qualified">Qualified meeting</button>
+            <button type="button" class="button small secondary" data-feedback="opportunity_accepted">Accepted opportunity</button>
+          </div>
+          <div id="timeline"></div>
+          <details>
+            <summary>Test a local failure safely</summary>
+            <p class="subtle">The fault affects only the next local enrollment request. Existing receipts reconcile without a new write.</p>
+            <div class="buttons">
+              <button type="button" id="lost-ack" class="button small secondary">Lose next acknowledgement</button>
+              <button type="button" id="rate-limit" class="button small secondary">Rate-limit next request</button>
+              <button type="button" id="optout" class="button small danger">Record synthetic opt-out</button>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03: INBOUND ROUTING -->
+    <section id="inbound" class="view">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">03 / Form &rarr; Identity &rarr; Owner &rarr; CRM Review</span>
+          <h1>Inbound routing</h1>
+          <p class="lead">Preserve existing relationships and surface ambiguity before creating downstream work.</p>
+        </div>
+      </div>
+      <div class="grid two">
+        <article class="panel">
+          <h2>Submit a synthetic inquiry</h2>
+          <p class="subtle">Choose a verified fixture contact. This is a working local form, not a lead capture service.</p>
+          <form id="inbound-form">
+            <label>Account<select id="inbound-account"></select></label>
+            <label>Inquiry type
+              <select id="inbound-request">
+                <option value="pricing">Pricing conversation</option>
+                <option value="discovery">Discovery conversation</option>
+                <option value="support">Service / support request</option>
+              </select>
+            </label>
+            <label class="checkbox"><input id="inbound-consent" type="checkbox" checked> Permission to respond in this synthetic scenario</label>
+            <button class="button" type="submit">Validate &amp; route inquiry</button>
+          </form>
+          <pre id="inbound-result" tabindex="0">No new inquiry submitted.</pre>
+        </article>
+        <article class="panel">
+          <span class="eyebrow">Persisted decisions</span>
+          <h2>Routing desk</h2>
+          <div id="routes"></div>
+          <div class="footnote">A route is an internal CRM review record. Sequence enrollment is a separate, explicitly approved action. Service requests remain in the service-review queue.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04: EXECUTION & RECOVERY -->
+    <section id="recovery" class="view">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">04 / Durable Intent &amp; Independent Receipts</span>
+          <h1>Execution &amp; recovery</h1>
+          <p class="lead">An uncertain response is a reconciliation problem, not permission to dispatch again.</p>
+        </div>
+        <button type="button" id="refresh" class="button secondary">Read fresh state</button>
+      </div>
+      <div class="grid two">
+        <article class="panel">
+          <h2>Independent reconciliation</h2>
+          <pre id="reconciliation" tabindex="0"></pre>
+          <p class="subtle">Remote effects without matching approved intent block all new dispatch. Existing receipts remain inspectable after consent or ownership changes.</p>
+          <h3>Bounded retry policy</h3>
+          <p class="subtle">Three durable write attempts with exponential backoff. Terminal exceptions require investigation; they are not silently reset.</p>
+        </article>
+        <article class="panel">
+          <h2>Scenario clock</h2>
+          <p class="subtle">Review and execution use the explicit clock below. The mature comparison separately reports through February 2. Clock advancement is irreversible within this workspace.</p>
+          <strong id="clock"></strong>
+          <div class="buttons"><button type="button" id="advance" class="button secondary">Advance 5 seconds</button></div>
+          <p class="subtle">Single trusted local operator. No production IAM, email delivery, Salesforce, or sales-platform execution is implied.</p>
+        </article>
+      </div>
+      <article class="panel">
+        <h2>Action journal</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Action journal table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Action / account</th>
+                <th scope="col">Status</th>
+                <th scope="col">Attempts</th>
+                <th scope="col">Last observation</th>
+                <th scope="col">Receipt</th>
+              </tr>
+            </thead>
+            <tbody id="journal"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="panel">
+        <h2>Append-only audit trail</h2>
+        <div id="audit" tabindex="0"></div>
+      </article>
+    </section>
+
+    <!-- 05: NATIVE & AI EVIDENCE -->
+    <section id="proof" class="view">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">05 / Executed Boundaries &amp; Recorded Results</span>
+          <h1>Recorded model responses and isolated Salesforce proof</h1>
+          <p class="lead">Inspect pinned local model evaluations alongside a separate Salesforce Developer Edition acceptance run.</p>
+        </div>
+        <span class="tag">Read-only evidence</span>
+      </div>
+      <p class="subtle">These recorded native and model runs use the original small fixture. The enterprise commercial scenario executes locally; no new enterprise inference or native CRM run is implied.</p>
+      <div class="proof-chain">Account intelligence &rarr; scoring &rarr; CRM review &rarr; approved engagement &rarr; reply &rarr; qualified meeting &rarr; accepted opportunity &rarr; experiment</div>
+      <p class="subtle">The complete pipeline loop is synthetic and local. Separate native proof covers Account/Contact resolution and a guarded SDR Task with independent recovery evidence. No live customer communication or commercial uplift.</p>
+      <div class="grid two">
+        <article class="panel">
+          <div class="panel-top">
+            <div>
+              <span class="eyebrow">Native Salesforce / isolated test org</span>
+              <h2>Commercial handoff verification</h2>
+            </div>
+            <span id="native-status" class="tag">Loading</span>
+          </div>
+          <div id="native-proof"></div>
+          <details>
+            <summary>Executed requests and limitations</summary>
+            <pre id="native-detail" tabindex="0"></pre>
+          </details>
+        </article>
+
+        <article class="panel">
+          <div class="panel-top">
+            <div>
+              <span class="eyebrow">Qwen / actual local inference</span>
+              <h2>Research with bounded authority</h2>
+            </div>
+            <span id="ai-status" class="tag">Loading</span>
+          </div>
+          <div id="ai-proof"></div>
+          <p class="footnote">Exact quote validation is mechanical. It does not prove semantic support, usefulness, or general injection resistance. The finite execution policy, independently of model wording, controls the action.</p>
+        </article>
+      </div>
+      <article class="panel">
+        <div class="panel-top">
+          <div>
+            <span class="eyebrow">Replay recorded evidence / no model or CRM call</span>
+            <h2>Inspect a recorded response</h2>
+          </div>
+          <label>Evaluation case<select id="ai-case"></select></label>
+        </div>
+        <div class="grid two">
+          <div>
+            <div id="ai-case-status"></div>
+            <h3>Actual model response</h3>
+            <pre id="ai-response" tabindex="0"></pre>
+          </div>
+          <div>
+            <h3>Independent execution-policy result</h3>
+            <pre id="ai-policy" tabindex="0"></pre>
+            <details>
+              <summary>Context, source quotes and provenance</summary>
+              <pre id="ai-context" tabindex="0"></pre>
+            </details>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 06: COMMERCIAL SCENARIO -->
+    <section id="commercial" class="view">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">06 / Commercial Scope &amp; Source-to-Mart Lineage</span>
+          <h1>Enterprise B2B commercial scenario and opportunity ledger</h1>
+          <p class="lead">Illustrative B2B scope estimates admitted as synthetic CRM events and measured by the same SQL engine.</p>
+        </div>
+        <span class="tag" id="commercial-currency">SYNTHETIC &middot; NOT REVENUE</span>
+      </div>
+      <div class="metrics" id="commercial-metrics"></div>
+      <article class="panel">
+        <div class="panel-top">
+          <div>
+            <span class="eyebrow">Annual contract value / 12 months</span>
+            <h2>Accepted opportunity ledger</h2>
+          </div>
+          <span class="tag">Actual local CRM event inputs</span>
+        </div>
+        <p id="value-basis" class="subtle"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Accepted opportunity ledger table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Opportunity / account</th>
+                <th scope="col">Segment / origin</th>
+                <th scope="col">Cohort</th>
+                <th scope="col">Scope estimate</th>
+                <th scope="col">Synthetic ACV</th>
+              </tr>
+            </thead>
+            <tbody id="commercial-ledger"></tbody>
+          </table>
+        </div>
+        <p class="footnote">Qualified pipeline is the sum of admitted accepted-opportunity amounts inside mature assigned-account windows. It is not recognized revenue, bookings, ARR, or a weighted forecast. Scope rates are fictional assumptions, not vendor prices.</p>
+      </article>
+      <div class="grid two">
+        <article class="panel">
+          <h2>Account segmentation</h2>
+          <div id="segment-mix"></div>
+          <p class="subtle">Size comes from CRM employee counts: mid-market below 1,000; enterprise 1,000&ndash;9,999; strategic 10,000+. Allocation stays at account grain; segment labels do not change eligibility or treatment.</p>
+        </article>
+        <article class="panel">
+          <h2>Activity is not incrementality</h2>
+          <p class="subtle">Outcome accounts and opportunity scopes are specified independently of cohort assignment. Holdout opportunities remain organic. The comparison retains every assigned account, including unactivated and later-blocked accounts.</p>
+          <p class="subtle">A small set of high-value deals can dominate pipeline per account. These synthetic observations are neither causal evidence nor an AI-driven lift claim.</p>
+          <button type="button" class="button secondary" data-open="overview">Inspect treatment / holdout comparison</button>
+        </article>
+      </div>
+      <details>
+        <summary>Inspect admitted CRM source events and scope provenance</summary>
+        <pre id="commercial-sources" tabindex="0"></pre>
+      </details>
+    </section>
+
+    <!-- 07: CONNECTED AI SIGNAL -> SDR REVIEW -->
+    <section id="connected" class="view">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">07 / Buying Signal &rarr; Grounded Research &rarr; Seller Handoff</span>
+          <h1>Connected AI signal review and native Salesforce Task proof</h1>
+          <p class="lead">Surface a grounded research question for an SDR without treating a job posting as a buying commitment.</p>
+        </div>
+        <span class="tag">Recorded execution &middot; Read only</span>
+      </div>
+      <div id="connected-boundary" class="notice" role="status">Loading connected evidence&hellip;</div>
+      <div class="metrics" id="connected-metrics"></div>
+      <div class="connected-stages" id="connected-stages" aria-label="Recorded workflow stages"></div>
+      <div class="grid two">
+        <article class="panel">
+          <span class="eyebrow">01 / Synthetic source &rarr; actual model</span>
+          <h2>Signal context and model output</h2>
+          <p class="subtle" id="connected-account"></p>
+          <blockquote id="connected-signal" class="signal-quote"></blockquote>
+          <p class="subtle" id="connected-source"></p>
+          <div class="signal">
+            <strong>Qualification is separate from a buying commitment</strong>
+            <p class="subtle">The job signal contributes the existing conservative research score. Synthetic company fit and explicit test permission remain separate inputs. No inferred budget, timing, or vendor preference.</p>
+          </div>
+          <h3>Actual structured Qwen3 response</h3>
+          <pre id="connected-model" tabindex="0"></pre>
+          <details>
+            <summary>Exact prompt, CRM context and model provenance</summary>
+            <pre id="connected-request" tabindex="0"></pre>
+          </details>
+        </article>
+
+        <article class="panel">
+          <span class="eyebrow">02 / Exact review &rarr; internal SDR task</span>
+          <h2>Reviewed seller handoff</h2>
+          <div class="draft" id="connected-draft"></div>
+          <p class="subtle" id="connected-review-status"></p>
+          <div class="receipt" id="connected-receipt"></div>
+          <h3>Recovery under lost acknowledgement</h3>
+          <p class="subtle">The durable dispatcher verifies the independent receipt before making another request. Current ownership and eligibility control new work; they do not erase historical receipts.</p>
+          <details>
+            <summary>Native continuation and rejection results</summary>
+            <pre id="connected-native" tabindex="0"></pre>
+          </details>
+          <details>
+            <summary>Source, model and exact-review hashes</summary>
+            <pre id="connected-lineage" tabindex="0"></pre>
+          </details>
+          <p class="footnote">This investigation contains no send button. Inspecting it makes no Salesforce or model requests.</p>
+        </article>
+      </div>
+      <article class="panel">
+        <span class="eyebrow">Business purpose / measurement boundary</span>
+        <h2>Better handoffs are a testable input, not booked revenue</h2>
+        <p class="subtle">Designed to influence SDR research effort, handoff relevance, accepted meetings, and qualified opportunities. This single synthetic handoff does not measure commercial impact. The USD $3.46M treatment/holdout demonstration is a separate local scenario, not a result of this model response or Task.</p>
+        <div class="buttons">
+          <button type="button" class="button secondary" data-open="commercial">Inspect separate pipeline measurement</button>
+          <a class="button secondary" href="/api/evidence/connected" target="_blank" rel="noopener">Inspect recorded source JSON</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 08: ACCOUNT INTELLIGENCE RESEARCH DESK -->
+    <section id="research-desk" class="view research-view">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">08 / Research Desk &middot; Source-Grounded Seller Review</span>
+          <h1>Account intelligence queue and local seller review</h1>
+          <p class="lead">Evaluate source-grounded account signals, compare prompt approaches, and record local seller approvals or dismissals.</p>
+        </div>
+        <span class="tag">Actual Qwen3 &middot; Local seller workflow</span>
+      </div>
+      <div class="notice">Synthetic account research, actual recorded local inference. Editable reviews stay local. No messages, Salesforce writes, or commercial outcomes are generated here.</div>
+      <div class="metrics" id="research-metrics"></div>
+      <div class="research-layout">
+        <aside class="panel research-queue">
+          <span class="eyebrow">Explainable priority</span>
+          <h2>Account research queue</h2>
+          <p class="subtle">Fit and dated signals rank research effort. Current CRM controls decide whether review is allowed.</p>
+          <div id="research-list"></div>
+          <details>
+            <summary>Inspect an adversarial evaluation</summary>
+            <label>Recorded case<select id="research-case"></select></label>
+            <p class="subtle">Alternate cases test the same research engine; they are not additional sales accounts.</p>
+          </details>
+        </aside>
+
+        <div class="research-main">
+          <article class="panel">
+            <div class="panel-top">
+              <div>
+                <span class="eyebrow">Evidence before assumptions</span>
+                <h2 id="research-account-name">Loading research&hellip;</h2>
+                <p class="subtle" id="research-domain"></p>
+              </div>
+              <span class="tag">Advisory only</span>
+            </div>
+            <p class="research-owner" id="research-owner"></p>
+            <div class="metrics" id="research-score"></div>
+            <details>
+              <summary>Sources &amp; priority contributions</summary>
+              <div id="research-sources"></div>
+            </details>
+            <details>
+              <summary>Enrichment waterfall, missing fields &amp; CRM conflicts</summary>
+              <pre id="research-enrichment" tabindex="0"></pre>
+            </details>
+          </article>
+
+          <article class="panel">
+            <div class="panel-top">
+              <div>
+                <span class="eyebrow">Actual model research / three approaches</span>
+                <h2>Structured brief and hypothesis check</h2>
+              </div>
+              <label>Recorded prompt<select id="research-approach"></select></label>
+            </div>
+            <p id="research-run-status" class="subtle"></p>
+            <p id="research-selected-assessment" class="research-owner"></p>
+            <div id="research-brief"></div>
+            <details>
+              <summary>Original response, prompt, usage &amp; source hashes</summary>
+              <pre id="research-raw" tabindex="0"></pre>
+              <pre id="research-request" tabindex="0"></pre>
+              <pre id="research-context" tabindex="0"></pre>
+            </details>
+          </article>
+
+          <article class="panel">
+            <span class="eyebrow">Human review / no outbound execution</span>
+            <h2>Seller opening review</h2>
+            <label for="research-opening">Proposed opening &middot; review every factual claim</label>
+            <textarea id="research-opening" rows="5" maxlength="600"></textarea>
+            <p class="subtle">Editing does not establish factual support. Approval binds this exact text and current CRM context to a local review. The model cannot authorize a Task or a prospect communication.</p>
+            <div class="buttons">
+              <button type="button" id="research-approve" class="button">Approve local review</button>
+              <button type="button" id="research-dismiss" class="button secondary">Dismiss recommendation</button>
+              <button type="button" class="button secondary" data-open="connected">Inspect separate native Task proof</button>
+            </div>
+            <pre id="research-decisions" tabindex="0"></pre>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <article class="panel">
+          <h2>Workflow measures vs. commercial claims</h2>
+          <p class="subtle">Research latency, usable drafts, and seller decisions are workflow measures. They are not meetings, booked revenue, or proof of causal lift. The existing USD $3.46M opportunity experiment remains a separate synthetic scenario.</p>
+          <details>
+            <summary>SQL-backed workflow measures</summary>
+            <pre id="research-sql-metrics" tabindex="0"></pre>
+          </details>
+          <details>
+            <summary>Prompt comparison &middot; automated rubric only</summary>
+            <pre id="research-comparison" tabindex="0"></pre>
+          </details>
+          <details>
+            <summary>Reviewer assessment &middot; factual support &amp; usefulness</summary>
+            <pre id="research-assessment" tabindex="0"></pre>
+          </details>
+          <button type="button" class="button secondary" data-open="commercial">Inspect separate opportunity evidence</button>
+        </article>
+
+        <article class="panel">
+          <h2>Public Greenhouse API sample boundary</h2>
+          <p class="subtle">A bounded public Greenhouse API read captured three Cloudflare job titles. This real company is not a CRM target. An API update date is not a publication date or evidence of purchase intent. The sales research above uses explicit synthetic source snapshots.</p>
+          <details>
+            <summary>Executed public API sample &amp; provenance</summary>
+            <pre id="research-public-source" tabindex="0"></pre>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Synthetic accounts and outcomes &middot; Distinct local, model, and native evidence</span>
+      <span>
+        <a href="https://github.com/rlbsem/gtm-pipeline-orchestration" target="_blank" rel="noopener">Source &amp; verification</a>
+        &middot;
+        <a href="https://github.com/rlbsem" target="_blank" rel="noopener">Richard Butts</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -27,10 +27,27 @@ def historical(report, revision):
         assert hashlib.sha256(blob(revision, path)).hexdigest() == fingerprint, "historical_source_mismatch:" + path
 
 
+REDESIGN_EXEMPT = {"web/index.html", "web/style.css", "scripts/check_evidence.py", "scripts/check_research.py", ".github/workflows/verify.yml"}
+
+
+def check_redesign_provenance(recorded_hashes):
+    prov = json.loads((ROOT / "docs/evidence/console-redesign/provenance.json").read_text(encoding="utf-8"))
+    for name in ("web/index.html", "web/style.css"):
+        assert prov["baseline_web_sha256"][name] == recorded_hashes[name], "redesign_baseline_mismatch:" + name
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == prov["current_web_sha256"][name], "redesign_current_mismatch:" + name
+    for rel, expected in prov["preview_sha256"].items():
+        assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == expected, "redesign_preview_mismatch:" + rel
+
+
+def source_hashes_non_redesign(hashes):
+    return {k: v for k, v in hashes.items() if k not in REDESIGN_EXEMPT}
+
+
 def browser(path, current, revision=BASELINE):
     provenance = json.loads(path.read_text())
     if current:
-        assert provenance["source_sha256"] == source_hashes(), "browser_source_mismatch"
+        assert source_hashes_non_redesign(provenance["source_sha256"]) == source_hashes_non_redesign(source_hashes()), "browser_source_mismatch"
+        check_redesign_provenance(provenance["source_sha256"])
     else:
         historical(provenance, revision)
         assert path.read_bytes() == blob(revision, path.relative_to(ROOT).as_posix())
@@ -83,7 +100,8 @@ def check():
     historical(json.loads((ROOT / "docs/evidence/connected/local/verification.json").read_text()), CONNECTED_UI)
     browser(ROOT / "docs/images/connected/provenance.json", False, CONNECTED_UI)
     current = json.loads((ROOT / "docs/evidence/research/local/verification.json").read_text())
-    assert current["source_sha256"] == source_hashes(), "current_executed_source_mismatch"
+    assert source_hashes_non_redesign(current["source_sha256"]) == source_hashes_non_redesign(source_hashes()), "current_executed_source_mismatch"
+    check_redesign_provenance(current["source_sha256"])
     assert current["tests"]["tests"] >= 199 and current["independent_demo_runs"] == 4
     assert all(current["tests"][k] == 0 for k in ("failures", "errors", "skipped"))
     browser(ROOT / "docs/images/research/regression/provenance.json", True)

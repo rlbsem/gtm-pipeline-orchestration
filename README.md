@@ -10,15 +10,15 @@ The primary enterprise B2B profile covers **120 accounts and USD $3.46M of synth
 
 **Account intelligence desk:** prioritize six synthetic accounts, inspect dated multi-source evidence and enrichment conflicts, compare actual Qwen3 research, edit an opening and record an exact local seller decision. Forty recorded responses across three prompt approaches retain citation failures, stale-signal mistakes and conservative abstentions. Rich research remains separate from the earlier native Task and commercial measurement runs. [Research architecture, evaluation and limits](docs/account-intelligence.md) · [Actual responses](docs/evidence/research/evaluation.json) · [Reviewer assessment](docs/evidence/research/reviewer-assessment.json).
 
-![Actual account intelligence desk with explainable priorities, source-grounded research and seller controls](docs/images/research/account-intelligence.png)
+![Modernized GTM Pipeline & Account Intelligence Governance Desk](docs/evidence/console-redesign/after-research-1440.png)
 
-*Captured from the running application; [desktop/mobile execution and screenshot hashes](docs/images/research/provenance.json).*
+*Fresh presentation capture of the modernized account intelligence desk ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [original account-intelligence screenshot](docs/images/research/account-intelligence.png) ([historical provenance](docs/images/research/provenance.json)).*
 
 **Executed proof:** [Current regression and four independent HTTP demos](docs/evidence/research/local/verification.json) · [Connected model-to-Task execution: 128 native requests](docs/evidence/connected/acceptance.json) · [140 native standard-object requests](docs/evidence/salesforce-standard/acceptance.json) · [20 independent post-cleanup checks](docs/evidence/salesforce-standard/post-cleanup.json) · [16 actual model responses](docs/evidence/native-ai/ai-evaluation.json). The original [73-test](docs/evidence/verification.json), [127-test enterprise](docs/evidence/enterprise/verification.json) and [29-request custom-review](docs/evidence/native-ai/salesforce-acceptance.json) evidence remains unchanged.
 
-![Running connected investigation: synthetic buying signal, actual Qwen3 response, reviewed internal Task and independent receipt](docs/images/connected/connected-sdr.png)
+![Modernized connected SDR investigation view](docs/evidence/console-redesign/after-connected-1440.png)
 
-*Captured from the running application. [Screenshot provenance and browser execution](docs/images/connected/provenance.json).*
+*Fresh presentation capture of the modernized connected investigation view ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [original connected-sdr screenshot](docs/images/connected/connected-sdr.png) ([historical provenance](docs/images/connected/provenance.json)).*
 
 **Engineering Evidence Lab:** [Explore the recorded SDR research](https://rlbsem.github.io/enterprise-revenue-systems-lab/?case=gtm-research) · [Inspect the synthetic qualified-pipeline case](https://rlbsem.github.io/enterprise-revenue-systems-lab/?case=gtm-enterprise) · [Review the Lab source](https://github.com/rlbsem/enterprise-revenue-systems-lab). These read-only investigations preserve separate provenance for the research desk, native Salesforce acceptance and synthetic opportunity measurement. The connected Qwen3-to-native-Task run is documented below and in [execution evidence](docs/connected-sdr.md).
 
