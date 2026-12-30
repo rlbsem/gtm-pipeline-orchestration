@@ -66,7 +66,9 @@ The model selects from a finite question catalog; it does not perform unrestrict
 
 ## One action, with evidence at every boundary
 
-![Actual account research, exact review, independent receipt and downstream feedback](docs/images/enterprise-usd/account-workbench.png)
+![Modernized Account Workbench — Research, Exact Review, Independent Receipt and Downstream Feedback](docs/evidence/console-redesign/after-workbench-1440.png)
+
+*Current presentation capture of the modernized Account Workbench ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [original account-workbench screenshot](docs/images/enterprise-usd/account-workbench.png).*
 
 The enterprise fixture routes six pricing inquiries to their existing CRM owners. Its verified brand/account reference and synthetic contact resolve to the existing CRM owner. Separate fit and intent rules qualify it. The seller approves one finite discovery sequence. One independent destination request commits enrollment, then deliberately closes its HTTP connection before acknowledging it. A fresh worker reads back the original content and receipt rather than sending again. Subsequent synthetic reply, meeting and accepted-opportunity events retain that action lineage.
 
@@ -97,7 +99,9 @@ The primary enterprise demonstration has **120 synthetic accounts**: 48 mid-mark
 
 The five synthetic CRM outcomes carry annual contract value estimates of **USD $180,000, USD $450,000, USD $1,000,000, USD $630,000 and USD $1,200,000**. Their illustrative site scopes and unit assumptions are [versioned fixture inputs](src/gtm/enterprise-scenario.json). Amounts enter actual `source/v1` CRM outcome events, cross the local feedback HTTP boundary and pass through the existing SQL measurement engine. A separate Python source-event traversal independently reconciles amounts, counts and readback. [Executed source events, financial audit and lineage](docs/evidence/enterprise-usd/demo.json).
 
-![Actual enterprise opportunity ledger and explicit synthetic scope assumptions](docs/images/enterprise-usd/commercial-scenario.png)
+![Modernized Enterprise Commercial Scenario Ledger and Synthetic Scope Assumptions](docs/evidence/console-redesign/after-commercial-1440.png)
+
+*Current presentation capture of the modernized Commercial Scenario Ledger ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [original commercial-scenario screenshot](docs/images/enterprise-usd/commercial-scenario.png).*
 
 | Mature 30-day comparison | Treatment | Holdout |
 |---|---:|---:|
@@ -134,13 +138,17 @@ Its complete output is compared against the [original recorded fixture](docs/evi
 | Receiver rate limits | Persist exponential backoff and a three-attempt write budget |
 | Remote effect survives loss of local intent | Independent reconciliation returns `remote_ahead_missing_intent`, `safe_to_resume=false` |
 
-![Actual recovery console and durable action journal](docs/images/enterprise-usd/execution-recovery.png)
+![Modernized Execution & Recovery Console and Durable Action Journal](docs/evidence/console-redesign/after-recovery-1440.png)
+
+*Current presentation capture of the modernized Execution & Recovery journal ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [original execution-recovery screenshot](docs/images/enterprise-usd/execution-recovery.png).*
 
 These controls assume a trusted local operator, received CRM authority and the receiver's idempotent-content contract. They do not guarantee global exactly-once delivery or discover source-system changes that have not arrived. [Architecture and trust boundaries](docs/architecture.md).
 
 ## Advice and a native SDR handoff, independently verified
 
-![Running evidence interface with Salesforce acceptance and actual model responses](docs/images/enterprise-usd/native-ai-evidence.png)
+![Modernized Native & AI Evidence Interface with Salesforce Acceptance and Model Responses](docs/evidence/console-redesign/after-native-ai-1440.png)
+
+*Current presentation capture of the modernized Native & AI Evidence workspace ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [original native-ai-evidence screenshot](docs/images/enterprise-usd/native-ai-evidence.png).*
 
 The standard-object Salesforce lane resolves exact synthetic Account and Contact keys, preserves their owner and association, checks consent and open opportunities, and creates one internal SDR Task. An Apex guard creates its unique receipt in the same native transaction. After deliberately discarding the successful acknowledgement, a restarted dispatcher recovers the Task through the independent reviewer without another POST. An explicit duplicate probe rolls back the additional Task. Changed owner, revoked consent, wrong contact association and an open opportunity each reject new actions on both client and server.
 
