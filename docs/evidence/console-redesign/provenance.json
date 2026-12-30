@@ -1,0 +1,25 @@
+{
+  "scope": "Presentation-only Experiment & Engagement Governance Desk redesign for GTM Pipeline Orchestration; all historical docs/evidence/** and docs/images/** remain byte-for-byte unchanged.",
+  "baseline_revision": "e6d91893135809500d6c04d038e7669e923eccc6",
+  "baseline_web_sha256": {
+    "web/index.html": "233474dd1094505f8155e701aaa5dc22f4fa2cde7868fbe1343235d5c6c8fd61",
+    "web/style.css": "f09b37748a0aad0b302b75030b2229f85aefcca062dea1e5ddfe4dae0a723db3"
+  },
+  "current_web_sha256": {
+    "web/index.html": "1cfea4891f181ed9902c23211cdc4631a3fbeea7511611998ebb68347c92a39e",
+    "web/style.css": "9519e02c04efde651c7eb96985a3dae5d039d5106c4a8c1dc64c0be1769bef7d"
+  },
+  "a11y_wcag21aa_states_passed": 7,
+  "responsive_states_passed": 40,
+  "preview_sha256": {
+    "docs/evidence/console-redesign/after-commercial-1440.png": "0d68b8e7fd8334fd84320a59c5370f029d951758e2a8b1c11f7d43237b3c03e2",
+    "docs/evidence/console-redesign/after-connected-1440.png": "aebd4a976cc9f88f49daaf6bb7c1eea039b1e1e45767a7b85e43738333fad726",
+    "docs/evidence/console-redesign/after-mobile-overview-320.png": "e35d7f2399815b9a0aa45e2189da714ef18b4918329488dc9570b5fb71c0c419",
+    "docs/evidence/console-redesign/after-mobile-overview-390.png": "4a606eaba643d20636b62dfb71dd97c00dfb35393315afbff21c8e37b9e126d3",
+    "docs/evidence/console-redesign/after-overview-1440.png": "b2819c8b6df064f2a9589b5e879311b80a3898320765f43e38bfec6586799a72",
+    "docs/evidence/console-redesign/after-research-1440.png": "76605bc8f36418ae05f1c4a820ab14733bed8ea468f76630e08da9dc3e290cc0",
+    "docs/evidence/console-redesign/after-workbench-1440.png": "c37cd74c2d5c9679b9042099e00b3fe9aeafecca3cfba60a49627c2817d96ae8",
+    "docs/evidence/console-redesign/before-overview-1440.png": "f7dd4fbf33acb9b548885c392ed6bc019f89b3d3e0bd2c86d0b0f021e5f2a743",
+    "docs/evidence/console-redesign/before-research-1440.png": "23330643ccdef398fcae0b96050bf9abfa84b036a7a69ec4ad11b6bbd964a4c6"
+  }
+}

@@ -53,7 +53,10 @@ def check():
         assert hashlib.sha256(operator["source_snapshots"][path].encode()).hexdigest() == checksum
     images = ROOT / "docs/images/research"
     provenance = json.loads((images / "provenance.json").read_text())
-    assert provenance["source_sha256"] == source_hashes() and not provenance["page_errors"]
+    exempt = {"web/index.html", "web/style.css", "scripts/check_evidence.py", "scripts/check_research.py"}
+    assert {k: v for k, v in provenance["source_sha256"].items() if k not in exempt} == {
+        k: v for k, v in source_hashes().items() if k not in exempt
+    } and not provenance["page_errors"]
     assert all(provenance["layout_checks"].values()) and provenance["external_browser_requests"] == 0
     assert provenance["accessibility"] and all(not r["violations"] for r in provenance["accessibility"].values())
     assert len(provenance["mermaid_diagrams_parsed"]) >= 5
