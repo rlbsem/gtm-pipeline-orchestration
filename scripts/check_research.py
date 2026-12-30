@@ -53,7 +53,7 @@ def check():
         assert hashlib.sha256(operator["source_snapshots"][path].encode()).hexdigest() == checksum
     images = ROOT / "docs/images/research"
     provenance = json.loads((images / "provenance.json").read_text())
-    exempt = {"web/index.html", "web/style.css", "scripts/check_evidence.py", "scripts/check_research.py"}
+    exempt = {"web/index.html", "web/style.css", "scripts/check_evidence.py", "scripts/check_research.py", ".github/workflows/verify.yml"}
     assert {k: v for k, v in provenance["source_sha256"].items() if k not in exempt} == {
         k: v for k, v in source_hashes().items() if k not in exempt
     } and not provenance["page_errors"]

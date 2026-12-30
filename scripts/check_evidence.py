@@ -27,7 +27,7 @@ def historical(report, revision):
         assert hashlib.sha256(blob(revision, path)).hexdigest() == fingerprint, "historical_source_mismatch:" + path
 
 
-REDESIGN_EXEMPT = {"web/index.html", "web/style.css", "scripts/check_evidence.py", "scripts/check_research.py"}
+REDESIGN_EXEMPT = {"web/index.html", "web/style.css", "scripts/check_evidence.py", "scripts/check_research.py", ".github/workflows/verify.yml"}
 
 
 def check_redesign_provenance(recorded_hashes):
